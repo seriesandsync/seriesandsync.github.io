@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Series & Sync for WooCommerce Bookings</title>
+<meta name="description" content="Add-on for the official WooCommerce Bookings plugin: recurring series and session packs, customer rescheduling and one iCal calendar per resource.">
+<style>
+  :root { --bg:#ffffff; --fg:#1c2230; --muted:#5a6375; --accent:#7f54b3; --soft:#f4effa; --line:#e5e1ec; }
+  * { box-sizing:border-box; }
+  body { margin:0; font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif; color:var(--fg); background:var(--bg); line-height:1.55; }
+  .wrap { max-width:780px; margin:0 auto; padding:0 16px; }
+  header { padding:56px 0 32px; }
+  h1 { font-size:clamp(28px,5vw,42px); line-height:1.15; margin:0 0 16px; }
+  .sub { font-size:19px; color:var(--muted); margin:0 0 28px; }
+  .btn { display:inline-block; background:var(--accent); color:#fff; text-decoration:none; padding:14px 22px; border-radius:10px; font-weight:600; font-size:17px; }
+  .btn:focus-visible { outline:3px solid #1c2230; outline-offset:2px; }
+  .note { font-size:14px; color:var(--muted); margin-top:10px; }
+  section { padding:28px 0; border-top:1px solid var(--line); }
+  h2 { font-size:22px; margin:0 0 14px; }
+  ul { padding-left:20px; margin:0; }
+  li { margin:6px 0; }
+  .grid { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:14px; }
+  .card { background:var(--soft); border-radius:12px; padding:18px; }
+  .card h3 { margin:0 0 8px; font-size:17px; }
+  .card p { margin:0; }
+  .price { font-size:34px; font-weight:700; margin:4px 0; }
+  .price small { font-size:16px; font-weight:400; }
+  .tag { display:inline-block; background:#fff3cd; color:#7a5b00; padding:2px 8px; border-radius:6px; font-size:13px; font-weight:600; }
+  footer { padding:28px 0 48px; color:var(--muted); font-size:14px; }
+  @media (max-width:680px){ .grid { grid-template-columns:minmax(0,1fr); } }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <h1>Recurring series, customer rescheduling and per-resource calendars for WooCommerce Bookings</h1>
+    <p class="sub">Keep the official Bookings plugin you already pay for. This add-on lets customers book 8 weekly sessions in one checkout, move a single session on their own, and keeps every unit in sync with its Airbnb or Booking.com calendar.</p>
+    <a class="btn cta" href="https://docs.google.com/forms/d/e/1FAIpQLSeO-EvQ5UVbNqLpgxiTBqxkg4VhUPQg_f6x0takUfCOezbaoA/viewform">Reserve the founder price</a>
+    <p class="note">Waitlist. Nothing is charged until launch.</p>
+  </header>
+
+  <section>
+    <h2>What it adds</h2>
+    <div class="grid">
+      <div class="card">
+        <h3>Series and packs</h3>
+        <p>Every Tuesday at 6 pm for 8 weeks, or a pack of 10 sessions. All dates are reserved at once and paid together or per session.</p>
+      </div>
+      <div class="card">
+        <h3>Customer rescheduling</h3>
+        <p>Customers move one session from My Account, only to available slots and within the notice you set. No cancel-and-rebook, no refunds to chase.</p>
+      </div>
+      <div class="card">
+        <h3>One calendar per resource</h3>
+        <p>Import each room's or unit's iCal feed and export one feed per resource. Dates booked elsewhere are blocked automatically. No Zapier.</p>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <h2>Who it's for</h2>
+    <ul>
+      <li>Schools, tutors and instructors with weekly students.</li>
+      <li>Therapists and studios selling session packs.</li>
+      <li>Rentals listed on your site and on Airbnb or Booking.com.</li>
+      <li>Anyone who doesn't want to migrate products, resources and history to another booking plugin.</li>
+    </ul>
+  </section>
+
+  <section>
+    <h2>Price</h2>
+    <span class="tag">Founder price</span>
+    <div class="price">USD 49 <small>first year</small></div>
+    <p style="margin:0">Then USD 79 per year for one site, with updates and support. Founder list only.</p>
+    <p style="margin-top:20px"><a class="btn cta" href="https://docs.google.com/forms/d/e/1FAIpQLSeO-EvQ5UVbNqLpgxiTBqxkg4VhUPQg_f6x0takUfCOezbaoA/viewform">Join the founder list</a></p>
+  </section>
+
+  <section>
+    <h2>Questions</h2>
+    <p><strong>Does it replace WooCommerce Bookings?</strong> No. It requires the official WooCommerce Bookings plugin and extends it.</p>
+    <p><strong>Does it work with Google Calendar per staff member?</strong> The first version syncs iCal feeds per resource. Google Calendar per staff member comes next.</p>
+    <p><strong>When will it be ready?</strong> We're building the first version now. People on the list test it first.</p>
+  </section>
+
+  <footer>Independent project. Not affiliated with WooCommerce or Automattic.</footer>
+</div>
+<script>
+{
+  // Pass the traffic source (?src=ads, ?src=reddit...) into the form's last question.
+  const PREFILL = "https://docs.google.com/forms/d/e/1FAIpQLSeO-EvQ5UVbNqLpgxiTBqxkg4VhUPQg_f6x0takUfCOezbaoA/viewform?usp=pp_url&entry.387840975=SRC";
+  let src = "direct";
+  try { src = (new URLSearchParams(location.search).get("src") || "direct").replace(/[^a-z0-9-]/gi, "").slice(0, 30) || "direct"; } catch (e) {}
+  if (PREFILL.indexOf("http") === 0) {
+    const url = PREFILL.replace("SRC", encodeURIComponent(src));
+    document.querySelectorAll("a.cta").forEach(a => { a.href = url; });
+  }
+}
+</script>
+</body>
+</html>
